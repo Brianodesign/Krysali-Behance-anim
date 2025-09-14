@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Avant / Après Flacon</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    background: #222;
+  }
+  .slider-container {
+    position: relative;
+    width: 800px;
+    height: auto;
+    overflow: hidden;
+  }
+  .slider-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .before-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%; /* largeur initiale de l'image avant */
+    overflow: hidden;
+  }
+  .slider-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 5px;
+    height: 100%;
+    background: #fff;
+    cursor: ew-resize;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider-container" id="slider">
+  <div class="before-wrapper" id="beforeWrapper">
+    <img src="avant.jpg" alt="Avant">
+  </div>
+  <img src="apres.jpg" alt="Après">
+  <div class="slider-handle" id="handle"></div>
+</div>
+
+<script>
+const slider = document.getElementById('slider');
+const beforeWrapper = document.getElementById('beforeWrapper');
+const handle = document.getElementById('handle');
+
+slider.addEventListener('mousemove', (e) => {
+  const rect = slider.getBoundingClientRect();
+  let pos = e.clientX - rect.left;
+  if(pos < 0) pos = 0;
+  if(pos > rect.width) pos = rect.width;
+  beforeWrapper.style.width = pos + "px";
+  handle.style.left = pos + "px";
+});
+</script>
+
+</body>
+</html>

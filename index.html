@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Avant / Après Flacon</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    background: #222;
+  }
+
+  .slider-container {
+    position: relative;
+    width: 800px;
+    max-width: 100%;
+    aspect-ratio: 1754 / 1611;
+    overflow: hidden;
+  }
+
+  /* Image après : tout le conteneur */
+  .slider-container img.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Conteneur image avant */
+  .before-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;   /* largeur initiale */
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-start; /* garde l'image collée à gauche */
+    align-items: stretch;
+  }
+
+  .before-wrapper img {
+    width: auto;      /* laisse l'image conserver son ratio */
+    height: 100%;     /* remplit verticalement */
+    object-fit: cover;
+  }
+
+  .slider-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: white;
+    cursor: ew-resize;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider-container" id="slider">
+  <img src="apres.jpg" alt="Après" class="background">
+  <div class="before-wrapper" id="beforeWrapper">
+    <img src="avant.jpg" alt="Avant">
+  </div>
+  <div class="slider-handle" id="handle"></div>
+</div>
+
+<script>
+const slider = document.getElementById('slider');
+const beforeWrapper = document.getElementById('beforeWrapper');
+const handle = document.getElementById('handle');
+
+slider.addEventListener('mousemove', e => {
+  const rect = slider.getBoundingClientRect();
+  let pos = e.clientX - rect.left;
+  if(pos < 0) pos = 0;
+  if(pos > rect.width) pos = rect.width;
+  beforeWrapper.style.width = pos + "px";   // change juste la largeur du conteneur
+  handle.style.left = pos + "px";           // ligne blanche alignée
+});
+</script>
+
+</body>
+</html>
